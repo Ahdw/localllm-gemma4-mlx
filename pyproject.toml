@@ -1,0 +1,24 @@
+[project]
+name = "localllm"
+version = "0.1.0"
+description = "Local MLX LLM bootstrap"
+requires-python = ">=3.11"
+dependencies = [
+  "mlx-lm",
+  "huggingface_hub",
+]
+
+[project.scripts]
+localllm-prepare = "localllm.prepare_model:main"
+localllm-serve = "localllm.serve_model:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
